@@ -35,15 +35,15 @@ class Solution {
                        
                     } else if(i == n-1) { // 마지막 행 탐색할 경우
                         if(j == 0) {                            
-							              check_board[i][j+1] = -1;
+							check_board[i][j+1] = -1;
                             check_board[i-1][j] = -1;
                             check_board[i-1][j+1] = -1;
                         } else if(j == n-1) {
-							              check_board[i][j-1] = -1;
+							check_board[i][j-1] = -1;
                             check_board[i-1][j] = -1;
                             check_board[i-1][j-1] = -1;
                         } else {
-							              check_board[i][j+1] = -1;
+							check_board[i][j+1] = -1;
                             check_board[i-1][j] = -1;
                             check_board[i-1][j+1] = -1;
                             check_board[i][j-1] = -1;
