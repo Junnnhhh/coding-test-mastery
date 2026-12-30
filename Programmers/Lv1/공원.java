@@ -3,53 +3,30 @@ import java.util.Arrays;
 class Solution {
     public int solution(int[] mats, String[][] park) {
 
-        int parkRowLen = park.length; // 공원의 세로 길이
-        int parkColLen = park[0].length; // 공원의 가로 길이
+        int rows = park.length;
+        int cols = park[0].length;
+        
+        int[][] dp = new int[rows+1][cols+1];
         
         int maxSize = 0;
         
-        for(int i=0; i<parkRowLen; i++) {
-            for(int j=0; j<parkColLen; j++) {
+        for(int i=1; i<rows+1; i++) {
+            for(int j=1; j<cols+1; j++) {
                 
-                int rowDist = 0; 
-                int colDist = 0;
-                    
-                boolean isSquare = true;
-                               
-                if("-1".equals(park[i][j])) {
-                    for(int r=i; r<parkRowLen; r++) {
-                        if(!"-1".equals(park[r][j])) break;   
-                        rowDist++;
-                    }
-                    
-                    for(int c=j; c<parkColLen; c++) {
-                        if(!"-1".equals(park[i][c])) break;   
-                        colDist++;
-                    }
-                    
-                    int minDist = rowDist > colDist ? colDist : rowDist;
-                    
-                    for(int r=i; r<i+minDist && r<parkRowLen; r++) {
-                        for(int c=j; c<j+minDist && c<parkColLen; c++) {
-                            if(!"-1".equals(park[r][c])) {
-                                isSquare = false;
-                                break;
-                            }
-                        }
-                    }
-                    
-                    if(isSquare && maxSize < minDist) {
-                        maxSize = minDist;
-                    }
-
-                } else {
-                    continue;
+                if("-1".equals(park[i-1][j-1])) {
+                    dp[i][j] = Math.min(dp[i-1][j], Math.min(dp[i][j-1], dp[i-1][j-1])) + 1;
                 }
+                
+                maxSize = Math.max(maxSize, dp[i][j]);
             }
         }
         
-        int maxT = maxSize;
         
-        return Arrays.stream(mats).filter(n -> n <= maxT).max().orElse(-1);
+        final int max = maxSize;
+
+        return Arrays.stream(mats)
+                .filter(n -> n <= max)
+                .max()
+                .orElse(-1);
     }
 }
